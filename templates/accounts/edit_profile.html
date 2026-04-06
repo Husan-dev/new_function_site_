@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Profilni tahrirlash{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div class="icon">✎</div>
+    <h2>Profilni tahrirlash</h2>
+    <p>Ma'lumotlaringizni yangilang</p>
+  </div>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="field-row">
+      <div class="field">
+        <label>Ism</label>
+        <input type="text" name="first_name" value="{{ form.first_name.value|default:'' }}" placeholder="Ism">
+      </div>
+      <div class="field">
+        <label>Familiya</label>
+        <input type="text" name="last_name" value="{{ form.last_name.value|default:'' }}" placeholder="Familiya">
+      </div>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" value="{{ form.email.value|default:'' }}" placeholder="email@gmail.com">
+    </div>
+    <div class="field">
+      <label>Telefon</label>
+      <input type="text" name="phone" value="{{ form.phone.value|default:'' }}" placeholder="+998 90 123 45 67">
+    </div>
+    <div class="field">
+      <label>Tug'ilgan sana</label>
+      <input type="date" name="birth_date" value="{{ form.birth_date.value|default:'' }}">
+    </div>
+    <div class="field">
+      <label>Bio</label>
+      <textarea name="bio" rows="3" placeholder="O'zingiz haqida...">{{ form.bio.value|default:'' }}</textarea>
+    </div>
+    <div class="field">
+      <label>Profil rasmi</label>
+      <input type="file" name="image" accept="image/*">
+    </div>
+    <button type="submit" class="btn btn-grad">Saqlash →</button>
+    <a href="{% url 'profile' %}" class="btn btn-light" style="text-align:center">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

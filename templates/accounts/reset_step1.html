@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Parolni tiklash{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div class="icon">📨</div>
+    <h2>Parolni tiklash</h2>
+    <p>Emailingizni kiriting, 6 xonali kod yuboramiz</p>
+  </div>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="field">
+      <label>Email manzilingiz</label>
+      <input type="email" name="email" placeholder="email@gmail.com" autofocus>
+      {% for e in form.email.errors %}<div class="error">{{ e }}</div>{% endfor %}
+    </div>
+    <button type="submit" class="btn btn-grad">Kod yuborish →</button>
+    <a href="{% url 'login' %}" class="btn btn-light" style="text-align:center">← Kirishga qaytish</a>
+  </form>
+</div>
+{% endblock %}

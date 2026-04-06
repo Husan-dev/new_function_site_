@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Yangi parol{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div class="icon">🔒</div>
+    <h2>Yangi parol ornatish</h2>
+    <p>Xavfsiz yangi parol kiriting</p>
+  </div>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="field">
+      <label>Yangi parol</label>
+      <input type="password" name="password1" placeholder="••••••••" autofocus>
+      {% for i in form.password1.errors %}<div class="error">{{ i }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      <label>Parolni tasdiqlang</label>
+      <input type="password" name="password2" placeholder="••••••••">
+      {% for e in form.password2.errors %}<div class="error">{{ e }}</div>{% endfor %}
+    </div>
+    <button type="submit" class="btn btn-grad">Saqlash →</button>
+  </form>
+</div>
+{% endblock %}

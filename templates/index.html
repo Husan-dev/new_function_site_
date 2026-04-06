@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Husan Raxmatullayev | Backend Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .typing-text { color: var(--accent); border-right: 2px solid var(--accent); padding-right: 5px; animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { border-color: transparent; } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .input-block { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        .input-block label { color: var(--cyan); font-size: 0.9rem; font-weight: 500; margin-left: 5px; }
+        .contact-form input, .contact-form textarea {
+            width: 100%; padding: 12px 15px; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+            color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1rem;
+            transition: all 0.3s ease; outline: none;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--cyan); background: rgba(255, 255, 255, 0.08);
+        }
+        .btn-submit {
+            width: 100%; padding: 16px; background: var(--cyan);
+            color: #000; border: none; border-radius: 8px;
+            font-weight: 800; font-size: 1.1rem; text-transform: uppercase;
+            cursor: pointer; margin-top: 15px; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--cyan);
+        }
+    </style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+    <div class="container nav-wrap">
+        <div class="logo">Husan<span>.dev</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" data-key="nav-home">Bosh sahifa</a></li>
+            <li><a href="#services" data-key="nav-services">Xizmatlar</a></li>
+            <li><a href="#portfolio" data-key="nav-portfolio">Portfolio</a></li>
+            <li><a href="#contact" data-key="nav-contact">Contact</a></li>
+        </ul>
+        <div class="nav-btns">
+            <button id="lang-toggle" class="lang-btn">EN</button>
+            <button id="theme-toggle" class="theme-btn"><i class="ri-palette-line"></i></button>
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="btn-cv">👤 {{ user.username }}</a>
+                <a href="{% url 'logout' %}" class="btn-connect">Chiqish</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-cv">Kirish</a>
+                <a href="{% url 'register' %}" class="btn-connect">Ro'yxat</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        {% for i in about %}
+        <div class="hero-left">
+            <div class="status-badge"><span class="pulse"></span> <span data-key="status"></span></div>
+            <h1 id="hero-title">Salom, men <br><span class="cyan">Husan Raxmatullayev</span> <br><span class="typing-text" id="type-text"></span></h1>
+            <p class="desc" data-key="hero-desc">{{ i.body }}</p>
+            <div class="code-terminal">
+                <div class="t-head"><span></span><span></span><span></span> <small>main.py</small></div>
+                <div class="t-body">
+                    <pre><code><span class="k">class</span> <span class="n">Developer</span>:
+    <span class="k">def</span> <span class="nf">__init__</span>(self):
+        self.skills = [<span class="s">"Python"</span>, <span class="s">"Django"</span>]
+        self.status = <span class="s">"Coding"</span></code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="photo-orbit">
+                <div class="photo-box"><img src="{{ i.image.url }}" alt="Husan"></div>
+                <div class="tech-tag t-django">Django</div>
+                <div class="tech-tag t-python">Python</div>
+                <div class="tech-tag t-api">REST API</div>
+                <div class="tech-tag t-bot">Telegram Bot</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% if user.is_authenticated %}
+<section class="container section reveal">
+    <div class="stats-grid">
+        {% for i in experience %}
+        <div class="stat-item"><h2>{{ i.experience }}</h2><p data-key="stat-exp">Yillik tajriba</p></div>
+        <div class="stat-item"><h2>{{ i.project_complated }}</h2><p data-key="stat-proj">Tugallangan loyihalar</p></div>
+        <div class="stat-item"><h2>{{ i.Technologies }}</h2><p data-key="stat-tech">Backend texnologiyalar</p></div>
+        <div class="stat-item"><h2>{{ i.Happy_clients }}</h2><p data-key="stat-client">Mamnun mijozlar</p></div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container section reveal">
+    <div class="section-header"><h2 class="cyan" data-key="skills-title">Texnik mahoratlarim</h2></div>
+    <div class="skills-grid">
+        {% for i in skills %}
+        <div class="skill-item">
+            <div class="skill-info"><span>Python / Django</span><span>{{ i.python }}%</span></div>
+            <div class="skill-bar"><div class="skill-per" style="width:{{ i.python }}%;"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-info"><span>PostgreSQL / MySQL</span><span>{{ i.PostgreSQL }}%</span></div>
+            <div class="skill-bar"><div class="skill-per" style="width: {{ i.PostgreSQL }}%;"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-info"><span>REST API (DRF)</span><span>{{ i.Rest_API }}%</span></div>
+            <div class="skill-bar"><div class="skill-per" style="width: {{ i.Rest_API }}%;"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-info"><span>Docker / Linux Basics</span><span>{{ i.Docker }}%</span></div>
+            <div class="skill-bar"><div class="skill-per" style="width: {{ i.Docker }}%;"></div></div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="services" class="container section reveal">
+    <div class="section-header"><h2 class="cyan" data-key="serv-title">Mening yo'nalishlarim</h2></div>
+    <div class="services-grid">
+        {% for i in service %}
+        <div class="service-card"><i class="ri-server-line"></i>
+            <h3 data-key="serv-1-h">{{ i.title }}</h3>
+            <p data-key="serv-1-p">{{ i.description }}</p></div>
+        <div class="service-card"><i class="ri-robot-2-line"></i>
+            <h3 data-key="serv-2-h">{{ i.title2 }}</h3>
+            <p data-key="serv-2-p">{{ i.description2 }}</p></div>
+        <div class="service-card soon">
+            <div class="soon-badge"><span class="dot-flashing"></span> <span data-key="soon">Soon</span></div>
+            <i class="ri-code-s-slash-line"></i>
+            <h3 data-key="serv-3-h">{{ i.title3 }}</h3>
+            <p data-key="serv-3-p">{{ i.description3 }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="portfolio" class="container section reveal">
+    <div class="section-header"><h2 class="cyan" data-key="port-title">Saralangan loyihalar</h2></div>
+    <div class="project-grid">
+        {% for project in projects %}
+        <div class="project-card">
+            <div class="project-img-box">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                <div class="project-overlay"><a href="{{ project.live_link }}" class="view-btn" data-key="view-btn">Ko'rish</a></div>
+            </div>
+            <div class="project-info">
+                <div class="project-tags">{% for tag in project.get_tags_list %}<span>{{ tag }}</span>{% endfor %}</div>
+                <h3>{{ project.title }}</h3>
+
+                <div class="project-desc-wrapper">
+                    <p class="desc-uz">{{ project.description_uz }}</p>
+                    <p class="desc-en" style="display: none;">{{ project.description_en }}</p>
+                </div>
+
+                <div class="project-links"><a href="{{ project.github_link }}"><i class="ri-github-line"></i> Code</a></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contact" class="container section reveal">
+    <div class="section-header"><h2 class="cyan" data-key="nav-contact">Bog'lanish</h2></div>
+    <div class="contact-wrapper">
+        <div class="contact-content">
+            <h2 class="cyan" data-key="cont-title">Bog'lanish uchun</h2>
+            <div class="contact-grid">
+                <a href="mailto:rhusan185@gmail.com" class="contact-item"><i class="ri-mail-line"></i><div class="contact-text"><span>Email</span><p>rhusan185@gmail.com</p></div></a>
+                <a href="tel:+998983665152" class="contact-item"><i class="ri-phone-line"></i><div class="contact-text"><span data-key="cont-phone">Telefon</span><p>+998 98-366-51-52</p></div></a>
+                <a href="https://t.me/Husan_peek" target="_blank" class="contact-item"><i class="ri-telegram-line"></i><div class="contact-text"><span>Telegram</span><p>@Husan_peek</p></div></a>
+                <a href="https://github.com/Husan-dev" target="_blank" class="contact-item"><i class="ri-github-line"></i><div class="contact-text"><span>GitHub</span><p>Husan-dev</p></div></a>
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+        <form method="post" class="contact-form">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="input-block"><label data-key="p-name">Ismingiz</label>{{ forms.first_name }}</div>
+                <div class="input-block"><label data-key="p-surname">Familiyangiz</label>{{ forms.last_name }}</div>
+            </div>
+            <div class="input-block"><label data-key="p-tel">Telefon raqamingiz</label>{{ forms.phone_number }}</div>
+            <div class="input-block"><label data-key="p-msg">Xabaringiz</label>{{ forms.message }}</div>
+            <button type="submit" class="btn-submit"><span data-key="btn-send">Yuborish</span></button>
+        </form>
+        {% else %}
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:50px 20px;background:rgba(255,255,255,0.03);border-radius:16px;border:1px dashed rgba(0,210,255,0.3);">
+            <div style="font-size:52px">🔐</div>
+            <h3 style="color:var(--accent);font-size:1.3rem;text-align:center">Xabar yuborish uchun tizimga kiring</h3>
+            <p style="color:var(--muted);text-align:center;font-size:0.9rem">Bog'lanish formasidan foydalanish uchun avval hisobingizga kiring.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                <a href="{% url 'login' %}" class="btn-connect" style="padding:12px 30px;border-radius:10px;text-decoration:none;">Kirish</a>
+                <a href="{% url 'register' %}" class="btn-cv" style="padding:12px 30px;border-radius:10px;text-decoration:none;">Ro'yxatdan o'tish</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% else %}
+<div style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:60px 20px;">
+    <div style="font-size:64px">🔐</div>
+    <h2 style="color:var(--accent);font-size:2rem;text-align:center">Ko'proq ko'rish uchun kiring</h2>
+    <p style="color:var(--muted);text-align:center;font-size:1.1rem;max-width:500px">Skills, xizmatlar, loyihalar va bog'lanish qismlarini ko'rish uchun tizimga kiring yoki ro'yxatdan o'ting.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+        <a href="{% url 'login' %}" class="btn-connect" style="padding:14px 40px;border-radius:12px;text-decoration:none;font-size:1.1rem;">Kirish</a>
+        <a href="{% url 'register' %}" class="btn-cv" style="padding:14px 40px;border-radius:12px;text-decoration:none;font-size:1.1rem;">Ro'yxatdan o'tish</a>
+    </div>
+</div>
+{% endif %}
+<footer class="footer"><p>&copy; 2026 Husan.dev | Build with Python️</p></footer>
+
+<script>
+    let currentLang = 'uz';
+    const translations = {
+        uz: {
+            "nav-home": "Bosh sahifa", "nav-services": "Xizmatlar", "nav-portfolio": "Portfolio", "nav-contact": "Contact",
+            "btn-connect": "Bog'lanish", "status": "", "hero-desc": "Murakkab tizimlar, API-lar va xavfsiz backend arxitekturasi yaratuvchisi.",
+            "skills-title": "Texnik mahoratlarim", "serv-title": "Mening yo'nalishlarim", "serv-1-h": "Backend Development", "serv-1-p": "Django va FastAPI yordamida server qismini yaratish.",
+            "serv-2-h": "Telegram Botlar", "serv-2-p": "To'lov tizimlariga ulangan murakkab botlar yaratish.", "serv-3-h": "REST API Integratsiya", "serv-3-p": "Tashqi xizmatlar bilan integratsiya qilish xizmati.",
+            "port-title": "Saralangan loyihalar", "view-btn": "Ko'rish", "soon": "Soon", "cont-title": "Bog'lanish uchun", "cont-phone": "Telefon", "btn-send": "Yuborish",
+            "stat-exp": "Yillik tajriba", "stat-proj": "Tugallangan loyihalar", "stat-tech": "Backend texnologiyalar", "stat-client": "Mamnun mijozlar",
+            "p-name": "Ismingiz", "p-surname": "Familiyangiz", "p-tel": "Telefon raqamingiz", "p-msg": "Xabaringiz",
+            "types": ["Backend Dasturchi", "Telegram Bot Creator", "API Expert"]
+        },
+        en: {
+            "nav-home": "Home", "nav-services": "Services", "nav-portfolio": "Portfolio", "nav-contact": "Contact",
+            "btn-connect": "Contact Me", "status": "", "hero-desc": "Creator of complex systems, APIs, and secure backend architecture.",
+            "skills-title": "Technical Skills", "serv-title": "My Expertise", "serv-1-h": "Backend Development", "serv-1-p": "Building server-side applications using Django and RestAPI.",
+            "serv-2-h": "Telegram Bots", "serv-2-p": "Creating complex bots integrated with payment systems.", "serv-3-h": "REST API Integration", "serv-3-p": "Perfect integration service with third-party services.",
+            "port-title": "Featured Projects", "view-btn": "View", "soon": "Soon", "cont-title": "Contact Me", "cont-phone": "Phone", "btn-send": "Send Message",
+            "stat-exp": "Years Experience", "stat-proj": "Projects Completed", "stat-tech": "Technologies", "stat-client": "Happy Clients",
+            "p-name": "First Name", "p-surname": "Last Name", "p-tel": "Phone Number", "p-msg": "Your Message",
+            "types": ["Backend Developer", "Telegram Bot Creator", "API Expert"]
+        }
+    };
+
+    const langBtn = document.getElementById('lang-toggle');
+    langBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'uz' ? 'en' : 'uz';
+        langBtn.innerText = currentLang === 'uz' ? 'EN' : 'UZ';
+
+        // Matnlarni almashtirish
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if(translations[currentLang][key]) el.innerText = translations[currentLang][key];
+        });
+
+        // LOYIHA TAVSIFINI ALMASHTIRISH (DINAMIK)
+        document.querySelectorAll('.project-desc-wrapper').forEach(wrapper => {
+            const uz = wrapper.querySelector('.desc-uz');
+            const en = wrapper.querySelector('.desc-en');
+            if (currentLang === 'en') {
+                uz.style.display = 'none';
+                en.style.display = 'block';
+            } else {
+                uz.style.display = 'block';
+                en.style.display = 'none';
+            }
+        });
+
+        const title = document.getElementById('hero-title');
+        title.innerHTML = currentLang === 'en' ? `Hi, I'm <br><span class="cyan">Husan Raxmatullayev</span> <br><span class="typing-text" id="type-text"></span>` : `Salom, men <br><span class="cyan">Husan Raxmatullayev</span> <br><span class="typing-text" id="type-text"></span>`;
+    });
+
+    const savedTheme = localStorage.getItem('theme') || 'default';
+    if(savedTheme !== 'default') document.body.classList.add(savedTheme);
+    const themeBtn = document.getElementById('theme-toggle');
+    const themes = ['default', 'theme-indigo', 'theme-purple'];
+    let themeIdx = themes.indexOf(savedTheme);
+    themeBtn.addEventListener('click', () => {
+        document.body.classList.remove(...themes);
+        themeIdx = (themeIdx + 1) % themes.length;
+        const newTheme = themes[themeIdx];
+        if(newTheme !== 'default') document.body.classList.add(newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+
+    let typeIdx = 0, charIdx = 0, isDeleting = false;
+    function type() {
+        const words = translations[currentLang].types;
+        const currentWord = words[typeIdx];
+        const display = isDeleting ? currentWord.substring(0, charIdx--) : currentWord.substring(0, charIdx++);
+        document.getElementById('type-text').textContent = display;
+        if (!isDeleting && charIdx > currentWord.length) { isDeleting = true; setTimeout(type, 2000); }
+        else if (isDeleting && charIdx < 0) { isDeleting = false; typeIdx = (typeIdx + 1) % words.length; setTimeout(type, 500); }
+        else { setTimeout(type, isDeleting ? 50 : 150); }
+    }
+    type();
+
+    window.onscroll = function() {
+        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        document.getElementById("scroll-progress").style.width = (winScroll / height * 100) + "%";
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Skill bar animatsiyasi
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.skill-per').forEach(bar => {
+                    bar.style.width = bar.style.width;
+                });
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.skills-grid').forEach(el => skillObserver.observe(el));
+</script>
+</body>
+</html>
